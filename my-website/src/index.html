@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mucken Online - Kartenspiel</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header>
+        <h1>🃏 Mucken Online</h1>
+        <p>Spiele gegen den Computer</p>
+    </header>
+    
+    <main>
+        <div class="game-wrapper">
+            <div class="players-info">
+                <div class="player player-top">
+                    <span class="player-name">Spieler 2 (Computer)</span>
+                    <span class="player-cards">0 Karten</span>
+                </div>
+                <div class="player player-left">
+                    <span class="player-name">Spieler 3 (Computer)</span>
+                    <span class="player-cards">0 Karten</span>
+                </div>
+                <div class="player player-right">
+                    <span class="player-name">Du (Spieler 1)</span>
+                    <span class="player-cards">0 Karten</span>
+                </div>
+                <div class="player player-bottom">
+                    <span class="player-name">Spieler 0 (Computer)</span>
+                    <span class="player-cards">0 Karten</span>
+                </div>
+            </div>
+
+            <div class="game-table">
+                <div class="trick-area">
+                    <h3>Stich</h3>
+                    <div id="current-trick" class="current-trick"></div>
+                </div>
+
+                <div class="scores-area">
+                    <div class="score-team">
+                        <h4>Team A (Blau)</h4>
+                        <span id="scoreA">0</span>
+                    </div>
+                    <div class="score-team">
+                        <h4>Team B (Pink)</h4>
+                        <span id="scoreB">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-hand">
+                <h3>Deine Karten</h3>
+                <div id="hand-container" class="hand-container"></div>
+            </div>
+
+            <div class="game-info">
+                <p id="current-status">Spiel wird geladen...</p>
+                <button id="new-game-btn" class="btn btn-primary">Neues Spiel</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mucken Online</p>
+    </footer>
+
+    <script src="scripts/gameLogic.js"></script>
+    <script src="scripts/game.js"></script>
+</body>
+</html>
