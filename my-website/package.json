@@ -5,6 +5,7 @@
   "main": "src/index.html",
   "scripts": {
     "start": "live-server src",
+    "online": "node server.js",
     "test": "jest"
   },
   "keywords": [
@@ -14,7 +15,9 @@
   ],
   "author": "Your Name",
   "license": "MIT",
-  "dependencies": {},
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
   "devDependencies": {
     "jest": "^27.0.0",
     "live-server": "^1.2.1"

@@ -8,38 +8,92 @@
 </head>
 <body>
     <header>
-        <h1>🃏 Mucken Online</h1>
-        <p>Spiele gegen den Computer</p>
+        <h1>Mucken Online</h1>
+        <p>KI-Spiel und Online-Partie</p>
     </header>
-    
+
     <main>
         <div class="game-wrapper">
-            <div class="players-info">
-                <div class="player player-top">
-                    <span class="player-name">Spieler 2 (Computer)</span>
-                    <span class="player-cards">0 Karten</span>
+            <section class="home-panel" aria-label="Start">
+                <div>
+                    <h2>Mucken</h2>
+                    <p id="home-summary">Waehle Modus, Runden und starte die Partie.</p>
                 </div>
-                <div class="player player-left">
-                    <span class="player-name">Spieler 3 (Computer)</span>
-                    <span class="player-cards">0 Karten</span>
+                <div class="home-actions">
+                    <button id="rules-btn" class="icon-btn" type="button" title="Regeln" aria-label="Regeln">?</button>
+                    <button id="settings-btn" class="icon-btn" type="button" title="Einstellungen" aria-label="Einstellungen">&#9881;</button>
+                    <button id="stats-btn" class="icon-btn" type="button" title="Statistik" aria-label="Statistik">&#9638;</button>
                 </div>
-                <div class="player player-right">
-                    <span class="player-name">Du (Spieler 1)</span>
-                    <span class="player-cards">0 Karten</span>
-                </div>
-                <div class="player player-bottom">
-                    <span class="player-name">Spieler 0 (Computer)</span>
-                    <span class="player-cards">0 Karten</span>
-                </div>
-            </div>
+            </section>
 
-            <div class="game-table">
-                <div class="trick-area">
-                    <h3>Stich</h3>
-                    <div id="current-trick" class="current-trick"></div>
+            <section class="mode-panel">
+                <div class="mode-tabs" aria-label="Spielmodus">
+                    <button id="local-mode-btn" class="mode-tab active" type="button">KI</button>
+                    <button id="online-mode-btn" class="mode-tab" type="button">Online</button>
+                </div>
+                <div id="ai-controls" class="ai-controls" aria-label="KI-Modus">
+                    <span class="control-label">KI-Modell</span>
+                    <div class="ai-model-selector">
+                        <button class="ai-model-option" data-ai-model="cautious" type="button">Vorsichtig</button>
+                        <button class="ai-model-option active" data-ai-model="balanced" type="button">Taktiker</button>
+                        <button class="ai-model-option" data-ai-model="expert" type="button">Profi</button>
+                    </div>
+                </div>
+                <div id="online-controls" class="online-controls" hidden>
+                    <input id="player-name-input" class="online-input" maxlength="18" placeholder="Dein Name" type="text">
+                    <button id="create-room-btn" class="btn btn-primary" type="button">Raum erstellen</button>
+                    <input id="room-code-input" class="online-input room-code-input" maxlength="6" placeholder="CODE" type="text">
+                    <button id="join-room-btn" class="btn btn-primary" type="button">Beitreten</button>
+                    <p id="online-status" class="online-status">Nicht verbunden</p>
+                    <div class="online-room-card">
+                        <span id="room-code-badge" class="room-code-badge">-----</span>
+                        <button id="copy-room-btn" class="icon-btn" type="button" title="Raumcode kopieren" aria-label="Raumcode kopieren">&#10697;</button>
+                    </div>
+                    <div id="online-lobby-slots" class="online-lobby-slots" aria-label="Online-Spieler"></div>
+                </div>
+            </section>
+
+            <div class="table-layout">
+                <div class="game-table">
+                    <div class="player player-top" data-player="3">
+                        <span class="player-name">Spieler 3 (Computer)</span>
+                        <span class="player-cards">0 Karten</span>
+                    </div>
+                    <div class="player player-left" data-player="0">
+                        <span class="player-name">Spieler 4 (Computer)</span>
+                        <span class="player-cards">0 Karten</span>
+                    </div>
+                    <div class="player player-right" data-player="2">
+                        <span class="player-name">Spieler 2 (Computer)</span>
+                        <span class="player-cards">0 Karten</span>
+                    </div>
+                    <div class="player player-bottom" data-player="1">
+                        <span class="player-name">Du (Spieler 1)</span>
+                        <span class="player-cards">0 Karten</span>
+                    </div>
+
+                    <div class="table-surface">
+                        <div class="trick-area">
+                            <h3>Stich</h3>
+                            <div id="current-trick" class="current-trick"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="scores-area">
+                    <div class="score-team match-panel">
+                        <h4>Partie</h4>
+                        <div class="round-selector" aria-label="Anzahl Spiele">
+                            <button class="round-option active" data-rounds="10" type="button">10</button>
+                            <button class="round-option" data-rounds="20" type="button">20</button>
+                            <button class="round-option" data-rounds="30" type="button">30</button>
+                        </div>
+                        <p id="match-progress" class="match-progress">0 / 10 Spiele</p>
+                        <div class="match-wins">
+                            <span>Blau <strong id="matchWinsA">0</strong></span>
+                            <span>Pink <strong id="matchWinsB">0</strong></span>
+                        </div>
+                    </div>
                     <div class="score-team">
                         <h4>Team A (Blau)</h4>
                         <span id="scoreA">0</span>
@@ -47,6 +101,20 @@
                     <div class="score-team">
                         <h4>Team B (Pink)</h4>
                         <span id="scoreB">0</span>
+                    </div>
+                    <div class="score-team history-panel">
+                        <h4>Letzte Stiche</h4>
+                        <ol id="trick-history-list" class="trick-history-list">
+                            <li>Noch keine Stiche</li>
+                        </ol>
+                    </div>
+                    <div class="score-team stats-panel">
+                        <h4>Statistik</h4>
+                        <div class="compact-stats">
+                            <span>Stiche <strong id="stats-tricks">0</strong></span>
+                            <span>Punkte <strong id="stats-points">0</strong></span>
+                            <span>Mucks <strong id="stats-mucks">0</strong></span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -58,7 +126,69 @@
 
             <div class="game-info">
                 <p id="current-status">Spiel wird geladen...</p>
-                <button id="new-game-btn" class="btn btn-primary">Neues Spiel</button>
+                <button id="new-game-btn" class="btn btn-primary">Partie starten</button>
+            </div>
+        </div>
+
+        <div id="rules-modal" class="modal" hidden>
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+                <button class="modal-close icon-btn" data-close-modal="rules-modal" type="button" aria-label="Schliessen">&times;</button>
+                <h2 id="rules-title">Regeln</h2>
+                <div class="rules-grid">
+                    <section>
+                        <h3>Deck</h3>
+                        <p>Gespielt wird mit 24 Karten: 9, 10, Unter, Ober, Koenig und Ass.</p>
+                    </section>
+                    <section>
+                        <h3>Trumpf</h3>
+                        <p>Alle Ober, alle Unter und alle Herz-Karten sind Trumpf.</p>
+                    </section>
+                    <section>
+                        <h3>Mucken</h3>
+                        <p>Wer muckt, legt sich auf ein starkes Spiel fest. Der Partner kann mitmucken.</p>
+                    </section>
+                    <section>
+                        <h3>Anspiel</h3>
+                        <p>Das muckende Team spielt, wenn moeglich, Trumpf an. Das andere Team spielt Farbe an.</p>
+                    </section>
+                    <section>
+                        <h3>Stich</h3>
+                        <p>Farbe muss bedient werden. Trumpf sticht Farbe. Hoeherer Trumpf gewinnt.</p>
+                    </section>
+                    <section>
+                        <h3>Partie</h3>
+                        <p>Eine Runde endet erst, wenn alle Karten gespielt wurden.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings-modal" class="modal" hidden>
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+                <button class="modal-close icon-btn" data-close-modal="settings-modal" type="button" aria-label="Schliessen">&times;</button>
+                <h2 id="settings-title">Einstellungen</h2>
+                <div class="settings-grid">
+                    <label class="setting-row">
+                        <span>Dein Name</span>
+                        <input id="local-name-input" class="online-input" maxlength="18" value="Du" type="text">
+                    </label>
+                    <label class="setting-row switch-row">
+                        <span>Sound</span>
+                        <input id="sound-toggle" type="checkbox">
+                    </label>
+                    <label class="setting-row switch-row">
+                        <span>Animationen</span>
+                        <input id="animation-toggle" checked type="checkbox">
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="stats-modal" class="modal" hidden>
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+                <button class="modal-close icon-btn" data-close-modal="stats-modal" type="button" aria-label="Schliessen">&times;</button>
+                <h2 id="stats-title">Partie-Statistik</h2>
+                <div id="stats-summary" class="stats-summary"></div>
             </div>
         </div>
     </main>

@@ -1,0 +1,11 @@
+node_modules/
+my-website/node_modules/
+npm-debug.log*
+
+# Flutter/Dart generated files
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/android/.gradle/

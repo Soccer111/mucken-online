@@ -1,48 +1,42 @@
-# My Website
+# Mucken Online Web
 
-This project is a simple web-based game that demonstrates core game logic and testing functionalities. Below are the details regarding the structure and usage of the project.
+Browser-Version des Mucken-Spiels mit lokalem KI-Modus und Online-Modus ueber WebSockets.
 
-## Project Structure
+## Setup
 
-```
-my-website
-├── src
-│   ├── index.html          # Main HTML document for the website
-│   ├── styles
-│   │   └── style.css       # Styles for the website
-│   ├── scripts
-│   │   ├── gameLogic.js    # Core game logic
-│   │   └── testGame.js     # Testing for game logic
-│   └── assets              # Directory for images, fonts, or other media assets
-├── package.json            # Configuration file for npm
-└── README.md               # Documentation for the project
+```powershell
+npm install
 ```
 
-## Setup Instructions
+## Starten
 
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   ```
+Lokale statische Version:
 
-2. Navigate to the project directory:
-   ```
-   cd my-website
-   ```
+```powershell
+npm start
+```
 
-3. Install the dependencies:
-   ```
-   npm install
-   ```
+Online-Version mit Node/WebSocket-Server:
 
-## Usage
+```powershell
+npm run online
+```
 
-To run the website, open `src/index.html` in your web browser. The game logic is implemented in `src/scripts/gameLogic.js`, and you can find the tests for the game in `src/scripts/testGame.js`.
+Der Online-Server startet standardmaessig auf `http://localhost:3001`.
 
-## Contributing
+## Tests
 
-Feel free to submit issues or pull requests if you have suggestions or improvements for the project.
+```powershell
+npm test
+```
 
-## License
+Die Jest-Tests decken die reine Kartenlogik ab: Deck, Austeilen, Trumpfwertung, Bedienpflicht, Anspielregeln und Stichwertung.
 
-This project is licensed under the MIT License.
+## Struktur
+
+- `src/index.html`: Spieloberflaeche
+- `src/styles/style.css`: Layout und Karten-/Tischdarstellung
+- `src/scripts/gameLogic.js`: reine Karten- und Regel-Logik
+- `src/scripts/game.js`: Browser-UI, KI-Spiel, Online-Client
+- `src/scripts/gameLogic.test.js`: Regressionstests fuer die Kernlogik
+- `server.js`: statischer Webserver und WebSocket-Spielraeume
